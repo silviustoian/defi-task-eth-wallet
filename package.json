@@ -30,10 +30,10 @@
     "web3": "^4.16.0"
   },
   "scripts": {
-    "start": "concurrently \"npm run start-server\" \"npm run start-front\" --kill-others --kill-others-on-fail",
-    "start-front": "react-scripts start",
-    "start-server": "node server/index.js --watch server/*",
-    "build": "react-scripts build",
+    "start": "node init && concurrently \"npm run start-server\" \"npm run start-front\" --kill-others --kill-others-on-fail",
+    "start-front": "node init && react-scripts start",
+    "start-server": "node init && node server/index.js --watch server/*",
+    "build": "node init && react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
